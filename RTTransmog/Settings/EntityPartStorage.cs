@@ -17,7 +17,7 @@ namespace RTTransmog {
         public class PerSaveSettings : EntityPart {
             public const string ID = "RTTransmog.PerSaveSettings";
             public bool didFirstInit = false;
-            public const int CurrentVersion = 3;
+            public const int CurrentVersion = 4;
             public int Version = 0;
             
             // We have got to initialize this too.
@@ -46,6 +46,8 @@ namespace RTTransmog {
                 {WeaponAnimationStyle.Mechadendrites, new()},
                 {WeaponAnimationStyle.ShotgunOneHanded, new()},
                 {WeaponAnimationStyle.BrutalTwoHandedInOneHand, new()},
+                {WeaponAnimationStyle.GrenadeLauncher, new()},
+                {WeaponAnimationStyle.EldarHeavyOnHipInOneHand, new()},
                 {WeaponAnimationStyle.None, new()}
             };
             //
@@ -99,7 +101,9 @@ namespace RTTransmog {
                         WeaponAnimationStyle.Thrown,
                         WeaponAnimationStyle.Mechadendrites,
                         WeaponAnimationStyle.ShotgunOneHanded,
-                        WeaponAnimationStyle.BrutalTwoHandedInOneHand
+                        WeaponAnimationStyle.BrutalTwoHandedInOneHand,
+                        WeaponAnimationStyle.GrenadeLauncher,
+                        WeaponAnimationStyle.EldarHeavyOnHipInOneHand
                     };
                     for (int i = 0; i < 2; i++)
                     {

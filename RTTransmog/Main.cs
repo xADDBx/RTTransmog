@@ -64,6 +64,9 @@ public static class Main {
         { Slot.Thrown, new(true, true, false, true) },
         { Slot.Mechadendrites, new(true, true, false, true) },
         { Slot.ShotgunOneHanded, new(true, true, false, true) },
+        { Slot.BrutalTwoHandedInOneHand, new(true, true, false, true) },
+        { Slot.GrenadeLauncher, new(true, true, false, true) },
+        { Slot.EldarHeavyOnHipInOneHand, new(true, true, false, true) },
     };
     private static void OnUpdate(UnityModManager.ModEntry modEntry, float z) {
         try {
@@ -121,6 +124,8 @@ public static class Main {
     private static bool showMechadendritesBrowser = false;
     private static bool showShotgunOneHandedBrowser = false;
     private static bool showBrutalTwoHandedInOneHand = false;
+    private static bool showGrenadeLauncherBrowser = false;
+    private static bool showEldarHeavyOnHipInOneHandBrowser = false;
     //
 
     private static Slot currentBrowserSlot;
@@ -163,7 +168,9 @@ public static class Main {
         Mechadendrites,
         ShotgunOneHanded,
         // DLC3?
-        BrutalTwoHandedInOneHand
+        BrutalTwoHandedInOneHand,
+        GrenadeLauncher,
+        EldarHeavyOnHipInOneHand
     }
     private static Dictionary<Slot, string> SlotName = new Dictionary<Slot, string>() {
         { Slot.Mainhand, "Mainhand" },
@@ -198,7 +205,9 @@ public static class Main {
         { Slot.Thrown, "Throwables" },
         { Slot.Mechadendrites, "Mechadendrites" },
         { Slot.ShotgunOneHanded, "One-handed Shotguns" },
-        { Slot.BrutalTwoHandedInOneHand, "Brutal Two Handed in one Hand" }
+        { Slot.BrutalTwoHandedInOneHand, "Brutal Two Handed in one Hand" },
+        { Slot.GrenadeLauncher, "Grenade Launchers" },
+        { Slot.EldarHeavyOnHipInOneHand, "Eldar Heavy Weapons (Hip) in one Hand" }
     };
     public static WeaponAnimationStyle getAnimStyleFromSlot(Slot slot) // Needed, otherwise the indices are misaligned.
     {
@@ -671,6 +680,22 @@ public static class Main {
                         BrowserGUI<BlueprintItemEquipmentHand>(WeaponBrowsers[currentBrowserSlot],
                             EntityPartStorage.perSave.KnownWeapons[getAnimStyleFromSlot(Slot.BrutalTwoHandedInOneHand)],
                             animStyle: WeaponAnimationStyle.BrutalTwoHandedInOneHand);
+                    }
+                    currentBrowserSlot = Slot.GrenadeLauncher;
+                    OverrideGUI();
+                    DisclosureToggle($"Show {SlotName[Slot.GrenadeLauncher]} Browser", ref showGrenadeLauncherBrowser);
+                    if (showGrenadeLauncherBrowser) {
+                        BrowserGUI<BlueprintItemEquipmentHand>(WeaponBrowsers[currentBrowserSlot],
+                            EntityPartStorage.perSave.KnownWeapons[getAnimStyleFromSlot(Slot.GrenadeLauncher)],
+                            animStyle: WeaponAnimationStyle.GrenadeLauncher);
+                    }
+                    currentBrowserSlot = Slot.EldarHeavyOnHipInOneHand;
+                    OverrideGUI();
+                    DisclosureToggle($"Show {SlotName[Slot.EldarHeavyOnHipInOneHand]} Browser", ref showEldarHeavyOnHipInOneHandBrowser);
+                    if (showEldarHeavyOnHipInOneHandBrowser) {
+                        BrowserGUI<BlueprintItemEquipmentHand>(WeaponBrowsers[currentBrowserSlot],
+                            EntityPartStorage.perSave.KnownWeapons[getAnimStyleFromSlot(Slot.EldarHeavyOnHipInOneHand)],
+                            animStyle: WeaponAnimationStyle.EldarHeavyOnHipInOneHand);
                     }
                 }
             }
