@@ -106,12 +106,12 @@ namespace RTTransmog {
     internal static class UnitViewHandSlotData_Patches {
         [HarmonyPatch(nameof(UnitViewHandSlotData.VisibleItemBlueprint), MethodType.Getter)]
         [HarmonyPostfix]
-        public static void ReplaceVisibleItemBlueprintInHand(UnitViewHandSlotData __instance,
-            ref BlueprintItemEquipmentHand __result) {
+        public static void ReplaceVisibleItemBlueprintInHand(UnitViewHandSlotData __instance, ref BlueprintItemEquipmentHand __result) {
             if (__result == null) return;
-            if (CheckForOverride(__result.VisualParameters.AnimStyle, __instance.Owner, out var Override,
-                    __instance.m_IsMainHand, __instance.m_SlotIdx)) {
-                __result = (BlueprintItemEquipmentHand)ResourcesLibrary.BlueprintsCache.Load(Override.Item1); 
+            if (CheckForOverride(__result.VisualParameters.AnimStyle, __instance.Owner, out var Override, __instance.m_IsMainHand, __instance.m_SlotIdx)) {
+                if (ResourcesLibrary.BlueprintsCache.Load(Override.Item1) is BlueprintItemEquipmentHand bp && bp.VisualParameters.AnimStyle == __result.VisualParameters.AnimStyle) {
+                    __result = bp;
+                }
             }
         }
     }
