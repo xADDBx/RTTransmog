@@ -373,9 +373,9 @@ public static class Main {
     public static void OnGUI(UnityModManager.ModEntry modEntry) {
 
         Div();
-        CharacterPicker.OnFilterPickerGUI(null, GUILayout.Width(0.98f * UnityModManager.Params.WindowWidth));
+        CharacterPicker.OnFilterPickerGUI(null, GUILayout.Width(UIHelpers.EffectiveWindowWidth()));
         Div();
-        var changed = CharacterPicker.OnCharacterPickerGUI(null, GUILayout.Width(0.98f * UnityModManager.Params.WindowWidth));
+        var changed = CharacterPicker.OnCharacterPickerGUI(null, GUILayout.Width(UIHelpers.EffectiveWindowWidth()));
         Space(5);
         if (changed) {
             pickedUnit = CharacterPicker.CurrentUnit;
@@ -847,7 +847,7 @@ public static class Main {
                                             for (; ii < Math.Min(tmp + itemsPerRow, count); ii++) {
                                                 var customID = definitions[ii];
                                                 // 6 Portraits per row; 692px per image + buffer
-                                                SpriteGUI(customID, 0.5f, (int)(Params.WindowWidth - itemsPerRow * 200.0f/6.0f) / itemsPerRow);
+                                                SpriteGUI(customID, 0.5f, Math.Max(1, (int)(UIHelpers.EffectiveWindowWidth() - itemsPerRow * 200.0f/6.0f) / itemsPerRow));
                                             }
                                         }
                                     }
